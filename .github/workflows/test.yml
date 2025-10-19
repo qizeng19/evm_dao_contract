@@ -1,0 +1,16 @@
+name: Test
+on:
+  push:
+  pull_request:
+jobs:
+  foundry:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: nightly
+      - run: |
+          forge install
+          forge test -vvvvv --gas-report
+          forge snapshot --check
